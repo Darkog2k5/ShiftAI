@@ -23,7 +23,7 @@ class DBConfig {
     static final String PORT = "1433";
     static final String DB   = "QuanLyLichLamViec";
     static final String USER = "sa";
-    static final String PASS = "example"; // Nhập mật khẩu của bạn ở đây
+    static final String PASS = "Sql@123456"; // Nhập mật khẩu của bạn ở đây
 
     // Đường dẫn file JSON
     static final String INPUT_JSON  = "ai/input.json";
@@ -37,7 +37,7 @@ class DBConfig {
     static String buildUrl() {
         return "jdbc:sqlserver://" + HOST + ":" + PORT + ";"
              + "databaseName=" + DB + ";"
-             + "encrypt=false;"                
+             + "encrypt=true;"                
              + "trustServerCertificate=true;"; 
     }
 
