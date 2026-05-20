@@ -1,0 +1,49 @@
+# ==========================================
+# 1. Java & Maven (Bỏ qua file biên dịch)
+# ==========================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+# Maven specific
+.mvn/
+!/.mvn/wrapper/maven-wrapper.properties
+
+# ==========================================
+# 2. Python (Bỏ qua môi trường và cache)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# ==========================================
+# 3. File trung gian của AI (Project Specific)
+# ==========================================
+# Không push file json sinh ra liên tục để tránh conflict
+ai/input.json
+ai/output.json
+
+# ==========================================
+# 4. Bảo mật (Security)
+# ==========================================
+# Bỏ qua file chứa mật khẩu Database thực
+config.properties
+*.env
+*.pem
+
+# ==========================================
+# 5. Cấu hình IDE (VS Code, NetBeans, IntelliJ)
+# ==========================================
+.vscode/
+.idea/
+nbproject/
+*.swp
+.classpath
+.project
+.settings/
