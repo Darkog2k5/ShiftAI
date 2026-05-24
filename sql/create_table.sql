@@ -4,14 +4,15 @@ GO
 USE QuanLyLichLamViec;
 GO
 
--- 1. Employees
 CREATE TABLE Employees (
     employee_id INT PRIMARY KEY IDENTITY(1,1),
+
     full_name NVARCHAR(100) NOT NULL
 );
+GO
 
--- 2. Schedules
 CREATE TABLE Schedules (
+
     schedule_id INT PRIMARY KEY IDENTITY(1,1),
 
     start_date DATE NOT NULL,
@@ -19,10 +20,13 @@ CREATE TABLE Schedules (
     end_date DATE NOT NULL,
 
     CONSTRAINT CK_Schedules_Date
-    CHECK (start_date <= end_date)
-);
+    CHECK (start_date <= end_date),
 
--- 3. Shifts
+    CONSTRAINT UQ_Schedules
+    UNIQUE (start_date, end_date)
+);
+GO
+
 CREATE TABLE Shifts (
 
     shift_id INT PRIMARY KEY IDENTITY(1,1),
@@ -37,7 +41,8 @@ CREATE TABLE Shifts (
 
     CONSTRAINT FK_Shifts_Schedules
     FOREIGN KEY (schedule_id)
-    REFERENCES Schedules(schedule_id),
+    REFERENCES Schedules(schedule_id)
+    ON DELETE CASCADE,
 
     CONSTRAINT CK_Shift_Type
     CHECK (
@@ -49,8 +54,8 @@ CREATE TABLE Shifts (
         status IN ('ACTIVE', 'OFF')
     )
 );
+GO
 
--- 4. Availability
 CREATE TABLE Availability (
 
     employee_id INT NOT NULL,
@@ -61,15 +66,16 @@ CREATE TABLE Availability (
 
     CONSTRAINT FK_Availability_Employees
     FOREIGN KEY (employee_id)
-    REFERENCES Employees(employee_id),
+    REFERENCES Employees(employee_id)
+    ON DELETE CASCADE,
 
     CONSTRAINT FK_Availability_Shifts
     FOREIGN KEY (shift_id)
     REFERENCES Shifts(shift_id)
+    ON DELETE CASCADE
 );
+GO
 
-
--- 5. Assignments
 CREATE TABLE Assignments (
 
     shift_id INT PRIMARY KEY,
@@ -78,9 +84,12 @@ CREATE TABLE Assignments (
 
     CONSTRAINT FK_Assignments_Shifts
     FOREIGN KEY (shift_id)
-    REFERENCES Shifts(shift_id),
+    REFERENCES Shifts(shift_id)
+    ON DELETE CASCADE,
 
     CONSTRAINT FK_Assignments_Employees
     FOREIGN KEY (employee_id)
     REFERENCES Employees(employee_id)
+    ON DELETE CASCADE
 );
+GO
