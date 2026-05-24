@@ -276,9 +276,11 @@ class AIRunner {
         @Override
         protected Integer doInBackground() throws Exception {
             // Bước 1: Khởi động Python
-            ProcessBuilder pb = new ProcessBuilder(pythonPath, scriptPath);
+            ProcessBuilder pb = new ProcessBuilder(pythonPath,"-u", scriptPath);
             pb.directory(workingDir);
             pb.redirectErrorStream(true); // stderr gộp vào stdout → 1 luồng đọc
+            pb.environment().put("PYTHONIOENCODING", "utf-8");
+            pb.environment().put("PYTHONUNBUFFERED", "1");
 
             try {
                 process = pb.start();

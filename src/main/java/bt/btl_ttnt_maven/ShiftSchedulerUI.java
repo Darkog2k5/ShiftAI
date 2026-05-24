@@ -11,6 +11,8 @@ import java.io.File;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import static javax.swing.SwingConstants.CENTER;
+import static javax.swing.SwingConstants.LEFT;
 
 public class ShiftSchedulerUI extends JFrame {
 
@@ -298,6 +300,8 @@ public class ShiftSchedulerUI extends JFrame {
     // Khởi động AIRunner sau khi input.json đã sẵn sàng.
     private void runPython(int scheduleId, DataExporter exporter) {
         currentRunner = new AIRunner.Builder()
+            .pythonPath(DBConfig.PYTHON_EXE)
+            .scriptPath(DBConfig.PYTHON_SCRIPT)
             .workingDir(new File("."))
             .onLogLine(line -> setStatus("🐍 " + line))
 
