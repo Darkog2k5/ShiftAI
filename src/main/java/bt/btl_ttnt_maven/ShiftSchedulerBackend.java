@@ -23,7 +23,19 @@ class DBConfig {
     static final String PORT = "1433";
     static final String DB   = "QuanLyLichLamViec";
     static final String USER = "sa";
-    static final String PASS = "Sql@123456"; // Nhập mật khẩu của bạn ở đây
+    static String PASS; 
+    static {
+        Properties prop = new Properties();
+        try (InputStream input = new FileInputStream("db.properties")) {
+            // Tải file properties lên bộ nhớ
+            prop.load(input);
+            // Lấy giá trị pass từ file ra dán vào biến PASS
+            PASS = prop.getProperty("db.password");
+        } catch (IOException ex) {
+            System.out.println("Không tìm thấy file db.properties, sử dụng pass trống.");
+            PASS = ""; 
+        }
+    }
 
     // Đường dẫn file JSON
     static final String INPUT_JSON  = "ai/input.json";
